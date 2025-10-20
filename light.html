@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light - Reflection & Refraction</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .detailed-section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .detailed-section h3 {
+            color: var(--color-dark-purple);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(147, 112, 219, 0.1));
+            border-left: 4px solid var(--color-dark-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(255, 182, 217, 0.1));
+            border-left: 4px solid var(--color-dark-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .example-box strong {
+            color: var(--color-dark-blue);
+        }
+
+        ul {
+            margin-left: 1.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Physics in 3D</a>
+        <a href="topics.html" class="back-link">← Back to Topics</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Light – Reflection & Refraction</h1>
+        
+        <div class="content-section">
+            <div class="explanation-box">
+                <h2>Understanding Light Behavior</h2>
+                <p>Light is a form of electromagnetic radiation that travels in straight lines. However, when light encounters different materials or surfaces, its behavior changes in predictable ways. Understanding reflection and refraction is crucial for understanding how mirrors work, why objects appear bent in water, and how lenses focus light.</p>
+            </div>
+
+            <div class="detailed-section">
+                <h3>🪞 Reflection</h3>
+                <p><strong>Reflection occurs when light bounces off a surface.</strong> The light doesn't pass through the surface; instead, it bounces back.</p>
+                
+                <div class="formula-box">
+                    Angle of Incidence (θᵢ) = Angle of Reflection (θᵣ)
+                </div>
+
+                <p><strong>Key Concepts:</strong></p>
+                <ul>
+                    <li><strong>Incident Ray:</strong> The light ray traveling toward the surface</li>
+                    <li><strong>Reflected Ray:</strong> The light ray bouncing off the surface</li>
+                    <li><strong>Normal:</strong> An imaginary line perpendicular to the surface</li>
+                    <li><strong>Angle of Incidence:</strong> The angle between the incident ray and the normal</li>
+                    <li><strong>Angle of Reflection:</strong> The angle between the reflected ray and the normal</li>
+                </ul>
+
+                <p><strong>Types of Reflection:</strong></p>
+                <ul>
+                    <li><strong>Specular Reflection:</strong> Occurs on smooth, shiny surfaces (like mirrors). All light rays reflect in the same direction, creating a clear image.</li>
+                    <li><strong>Diffuse Reflection:</strong> Occurs on rough, dull surfaces (like paper). Light rays reflect in many different directions, so no clear image forms.</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>Mirrors reflect light to create images</li>
+                        <li>Shiny metal surfaces reflect light</li>
+                        <li>Still water reflects the sky like a mirror</li>
+                        <li>Rough surfaces scatter light in all directions</li>
+                        <li>Retroreflectors (like on bicycles) reflect light back to the source</li>
+                    </ul>
+                </div>
+
+                <p><strong>Real-World Applications:</strong></p>
+                <ul>
+                    <li>Mirrors in bathrooms and cars</li>
+                    <li>Reflective road signs and safety vests</li>
+                    <li>Telescopes and microscopes</li>
+                    <li>Periscopes</li>
+                    <li>Laser systems and fiber optics</li>
+                </ul>
+            </div>
+
+            <div class="detailed-section">
+                <h3>💧 Refraction</h3>
+                <p><strong>Refraction occurs when light bends while passing from one medium to another.</strong> Light travels at different speeds in different materials, causing it to change direction.</p>
+                
+                <div class="formula-box">
+                    n₁ × sin(θ₁) = n₂ × sin(θ₂)<br>
+                    (Snell's Law)
+                </div>
+
+                <p><strong>Key Concepts:</strong></p>
+                <ul>
+                    <li><strong>Medium:</strong> A material through which light travels (air, water, glass, etc.)</li>
+                    <li><strong>Refractive Index (n):</strong> A measure of how much a material slows down light</li>
+                    <li><strong>Speed of Light:</strong> Light travels at different speeds in different materials</li>
+                    <li>In vacuum: c = 3 × 10⁸ m/s</li>
+                    <li>In water: slower than in air</li>
+                    <li>In glass: even slower than in water</li>
+                </ul>
+
+                <p><strong>How Refraction Works:</strong></p>
+                <ul>
+                    <li>Light slows down when entering a denser medium (like air to water)</li>
+                    <li>Light speeds up when entering a less dense medium (like water to air)</li>
+                    <li>When light slows down, it bends toward the normal</li>
+                    <li>When light speeds up, it bends away from the normal</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>A straw in a glass of water appears bent</li>
+                        <li>Objects underwater appear closer than they actually are</li>
+                        <li>Mirages on hot roads (light bending through hot air)</li>
+                        <li>Rainbows form due to refraction and reflection in water droplets</li>
+                        <li>Glasses and contact lenses use refraction to correct vision</li>
+                    </ul>
+                </div>
+
+                <p><strong>Refractive Index Values:</strong></p>
+                <ul>
+                    <li>Vacuum: n = 1.0</li>
+                    <li>Air: n ≈ 1.0003 ≈ 1.0</li>
+                    <li>Water: n ≈ 1.33</li>
+                    <li>Glass: n ≈ 1.5 to 1.9</li>
+                    <li>Diamond: n ≈ 2.42 (very high, causes sparkle)</li>
+                </ul>
+
+                <p><strong>Real-World Applications:</strong></p>
+                <ul>
+                    <li>Eyeglasses and contact lenses</li>
+                    <li>Cameras and telescopes</li>
+                    <li>Fiber optic cables for internet</li>
+                    <li>Prisms that split white light into colors</li>
+                    <li>Magnifying glasses</li>
+                </ul>
+            </div>
+
+            <div class="detailed-section">
+                <h3>🌈 Critical Angle and Total Internal Reflection</h3>
+                <p><strong>Total Internal Reflection occurs when light travels from a denser medium to a less dense medium at a steep angle.</strong> Instead of refracting out, the light reflects back into the original medium.</p>
+                
+                <div class="formula-box">
+                    sin(θc) = n₂ / n₁<br>
+                    (Critical Angle Formula)
+                </div>
+
+                <p><strong>Key Points:</strong></p>
+                <ul>
+                    <li>Only occurs when light travels from a denser to a less dense medium</li>
+                    <li>Occurs at angles greater than the critical angle</li>
+                    <li>Used in fiber optic cables to keep light trapped inside</li>
+                    <li>Causes the sparkle in diamonds</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Example:</strong> When you look at water from below the surface at a steep angle, instead of seeing the world above, you see a reflection of the underwater world. This is total internal reflection!
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h2>Comparison: Reflection vs. Refraction</h2>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <tr style="background: linear-gradient(135deg, var(--color-purple), var(--color-pink)); color: white;">
+                        <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Property</th>
+                        <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Reflection</th>
+                        <th style="padding: 1rem; border: 1px solid #ddd; text-align: left;">Refraction</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem; border: 1px solid #ddd;"><strong>What happens</strong></td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Light bounces off surface</td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Light bends while passing through</td>
+                    </tr>
+                    <tr style="background: rgba(200, 200, 200, 0.1);">
+                        <td style="padding: 1rem; border: 1px solid #ddd;"><strong>Law</strong></td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">θᵢ = θᵣ</td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Snell's Law</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 1rem; border: 1px solid #ddd;"><strong>Requires</strong></td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">One surface</td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Two different media</td>
+                    </tr>
+                    <tr style="background: rgba(200, 200, 200, 0.1);">
+                        <td style="padding: 1rem; border: 1px solid #ddd;"><strong>Example</strong></td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Mirror</td>
+                        <td style="padding: 1rem; border: 1px solid #ddd;">Glass or water</td>
+                    </tr>
+                </table>
+            </div>
+
+            <p class="tip-text">💡 <strong>Tip:</strong> Try the interactive 3D experiment! Adjust the angle to see how light reflects and refracts. Switch between reflection and refraction modes to observe the differences!</p>
+
+            <a href="light-3d.html" class="btn btn-primary btn-large">Try 3D Experiment</a>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+</body>
+</html>
+

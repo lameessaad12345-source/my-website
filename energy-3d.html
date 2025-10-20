@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Energy Experiment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        .experiment-controls {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-purple);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--color-pink), var(--color-blue));
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-pink);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-pink);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-display {
+            min-width: 100px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--color-dark-pink);
+        }
+
+        #canvas3d {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.1), rgba(173, 216, 230, 0.1));
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .energy-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .energy-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .energy-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-purple);
+        }
+
+        .energy-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark-pink);
+        }
+
+        .energy-unit {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--color-dark-blue), var(--color-dark-purple));
+            color: var(--color-white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            transform: scale(1.05);
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.1), rgba(173, 216, 230, 0.1));
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .title-section h2 {
+            color: var(--color-dark-purple);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #FF0000;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Physics in 3D</a>
+        <a href="energy.html" class="back-link">← Back to Energy</a>
+    </nav>
+
+    <div class="container">
+        <div class="title-section">
+            <h2>The True Value of Energy</h2>
+            <p class="subtitle">Kinetic Energy In - Potential Energy - Kinetic Energy Out</p>
+        </div>
+
+        <div class="experiment-section">
+            <div class="experiment-controls">
+                <h2>Control Panel</h2>
+                
+                <div class="control-group">
+                    <label for="heightSlider">Initial Height (m)</label>
+                    <div class="slider-container">
+                        <input type="range" id="heightSlider" min="1" max="5" value="3" step="0.5">
+                        <span class="value-display" id="heightValue">3.0 m</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="massSlider">Ball Mass (kg)</label>
+                    <div class="slider-container">
+                        <input type="range" id="massSlider" min="1" max="10" value="5" step="1">
+                        <span class="value-display" id="massValue">5 kg</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-reset" onclick="releaseExperiment()">Release Ball</button>
+                    <button class="btn-reset" onclick="resetExperiment()">Reset</button>
+                </div>
+            </div>
+
+            <div class="energy-display">
+                <div class="energy-card">
+                    <h3>Potential Energy (PE)</h3>
+                    <div class="energy-value" id="peValue">0</div>
+                    <div class="energy-unit">Joules (J)</div>
+                </div>
+                <div class="energy-card">
+                    <h3>Kinetic Energy (KE)</h3>
+                    <div class="energy-value" id="keValue">0</div>
+                    <div class="energy-unit">Joules (J)</div>
+                </div>
+                <div class="energy-card">
+                    <h3>Total Energy</h3>
+                    <div class="energy-value" id="totalValue">0</div>
+                    <div class="energy-unit">Joules (J)</div>
+                </div>
+            </div>
+
+            <canvas id="canvas3d"></canvas>
+
+            <div class="instructions-box">
+                <h2>How to Use This 3D Experiment</h2>
+                <ul>
+                    <li>Adjust the initial height to change the starting potential energy</li>
+                    <li>Change the ball mass to see how it affects energy values</li>
+                    <li>Click "Release Ball" to drop the ball from the platform</li>
+                    <li>Watch as potential energy converts to kinetic energy as the ball falls</li>
+                    <li>Notice that total energy remains constant (conservation of energy)</li>
+                    <li>The 3D visualization shows the energy transformation in real-time</li>
+                </ul>
+            </div>
+        </div>
+
+        <a href="energy.html" class="btn btn-secondary">Back to Energy Page</a>
+    </div>
+
+    <script>
+        // Three.js Scene Setup
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf8f6ff);
+        scene.fog = new THREE.Fog(0xf8f6ff, 80, 150);
+
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        camera.position.set(0, 5, 12);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.shadowMap.enabled = true;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(10, 15, 10);
+        directionalLight.castShadow = true;
+        directionalLight.shadow.mapSize.width = 2048;
+        directionalLight.shadow.mapSize.height = 2048;
+        scene.add(directionalLight);
+
+        // Ground
+        const groundGeometry = new THREE.PlaneGeometry(30, 20);
+        const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x8B7355, roughness: 0.8 });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -1;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Grid helper
+        const gridHelper = new THREE.GridHelper(30, 30, 0xcccccc, 0xeeeeee);
+        gridHelper.position.y = -0.99;
+        scene.add(gridHelper);
+
+        // Platform
+        let platformGroup = new THREE.Group();
+        scene.add(platformGroup);
+
+        // Energy Bars (PE and KE visualization)
+        let peBar = null;
+        let keBar = null;
+        let energyBarsGroup = new THREE.Group();
+        scene.add(energyBarsGroup);
+
+        // Ball Group
+        let ballGroup = new THREE.Group();
+        scene.add(ballGroup);
+
+        function createPlatform(height) {
+            platformGroup.clear();
+
+            // Platform surface
+            const platformGeometry = new THREE.BoxGeometry(4, 0.3, 4);
+            const platformMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xFF69B4,
+                metalness: 0.3,
+                roughness: 0.6
+            });
+            const platform = new THREE.Mesh(platformGeometry, platformMaterial);
+            platform.position.set(0, height, 0);
+            platform.castShadow = true;
+            platform.receiveShadow = true;
+            platformGroup.add(platform);
+
+            // Platform support
+            const supportGeometry = new THREE.BoxGeometry(0.3, height - 0.5, 0.3);
+            const supportMaterial = new THREE.MeshStandardMaterial({ color: 0x8B4513 });
+            const support = new THREE.Mesh(supportGeometry, supportMaterial);
+            support.position.set(0, (height - 0.5) / 2, 0);
+            support.castShadow = true;
+            support.receiveShadow = true;
+            platformGroup.add(support);
+        }
+
+        function createEnergyBars() {
+            energyBarsGroup.clear();
+
+            // PE Bar (Blue - Potential Energy)
+            const peBarGeometry = new THREE.BoxGeometry(1.5, 0.4, 0.2);
+            const peMaterial = new THREE.MeshStandardMaterial({ color: 0x4169E1, metalness: 0.4 });
+            peBar = new THREE.Mesh(peBarGeometry, peMaterial);
+            peBar.position.set(-3, 8, 0);
+            peBar.castShadow = true;
+            energyBarsGroup.add(peBar);
+
+            // KE Bar (Red - Kinetic Energy)
+            const keBarGeometry = new THREE.BoxGeometry(1.5, 0.4, 0.2);
+            const keMaterial = new THREE.MeshStandardMaterial({ color: 0xFF4500, metalness: 0.4 });
+            keBar = new THREE.Mesh(keBarGeometry, keMaterial);
+            keBar.position.set(3, 8, 0);
+            keBar.castShadow = true;
+            energyBarsGroup.add(keBar);
+        }
+
+        function createBall() {
+            ballGroup.clear();
+
+            // Ball (sphere)
+            const ballGeometry = new THREE.SphereGeometry(0.3, 32, 32);
+            const ballMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xFFD700,
+                metalness: 0.7,
+                roughness: 0.2
+            });
+            const ball = new THREE.Mesh(ballGeometry, ballMaterial);
+            ball.castShadow = true;
+            ball.receiveShadow = true;
+            ballGroup.add(ball);
+        }
+
+        // Physics constants
+        const g = 9.8;
+
+        // Variables
+        let height = 3;
+        let mass = 5;
+        let ballY = height;
+        let ballVelocity = 0;
+        let isMoving = false;
+
+        // Get controls
+        const heightSlider = document.getElementById('heightSlider');
+        const massSlider = document.getElementById('massSlider');
+        const heightValue = document.getElementById('heightValue');
+        const massValue = document.getElementById('massValue');
+        const peValue = document.getElementById('peValue');
+        const keValue = document.getElementById('keValue');
+        const totalValue = document.getElementById('totalValue');
+
+        function updateValues() {
+            height = parseFloat(heightSlider.value);
+            mass = parseFloat(massSlider.value);
+            
+            heightValue.textContent = height.toFixed(1) + ' m';
+            massValue.textContent = mass.toFixed(0) + ' kg';
+
+            ballY = height;
+            ballVelocity = 0;
+            isMoving = false;
+
+            createPlatform(height);
+            updateBallPosition();
+        }
+
+        function calculateEnergies() {
+            const pe = mass * g * Math.max(0, ballY);
+            const ke = 0.5 * mass * ballVelocity * ballVelocity;
+            const total = mass * g * height;
+
+            return { pe, ke, total };
+        }
+
+        function updateBallPosition() {
+            ballGroup.position.set(0, ballY, 0);
+        }
+
+        function updateEnergyBars() {
+            const energies = calculateEnergies();
+            const maxEnergy = energies.total;
+            
+            // Scale PE bar (blue)
+            const peScale = maxEnergy > 0 ? energies.pe / maxEnergy : 0;
+            if (peBar) {
+                peBar.scale.y = Math.max(0.1, peScale);
+                peBar.position.y = 8 + (peScale * 0.2);
+            }
+
+            // Scale KE bar (red)
+            const keScale = maxEnergy > 0 ? energies.ke / maxEnergy : 0;
+            if (keBar) {
+                keBar.scale.y = Math.max(0.1, keScale);
+                keBar.position.y = 8 + (keScale * 0.2);
+            }
+        }
+
+        function releaseExperiment() {
+            if (!isMoving && ballY === height) {
+                isMoving = true;
+                ballVelocity = 0;
+            }
+        }
+
+        function resetExperiment() {
+            isMoving = false;
+            ballVelocity = 0;
+            ballY = height;
+            updateBallPosition();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (isMoving && ballY > 0) {
+                ballVelocity += g * 0.016;
+                ballY -= ballVelocity * 0.016;
+
+                if (ballY <= 0) {
+                    ballY = 0;
+                    isMoving = false;
+                    ballVelocity = 0;
+                }
+            }
+
+            updateBallPosition();
+            updateEnergyBars();
+
+            // Update energy display
+            const energies = calculateEnergies();
+            peValue.textContent = energies.pe.toFixed(1);
+            keValue.textContent = energies.ke.toFixed(1);
+            totalValue.textContent = energies.total.toFixed(1);
+
+            renderer.render(scene, camera);
+        }
+
+        heightSlider.addEventListener('input', updateValues);
+        massSlider.addEventListener('input', updateValues);
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        createPlatform(height);
+        createEnergyBars();
+        createBall();
+        updateValues();
+        animate();
+    </script>
+
+    <script src="js/animations.js"></script>
+</body>
+</html>
+

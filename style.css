@@ -1,0 +1,545 @@
+/* ===========================
+   PHYSICS IN 3D - MAIN STYLES
+   =========================== */
+
+:root {
+    --color-purple: #D8BFD8;
+    --color-pink: #FFB6D9;
+    --color-blue: #ADD8E6;
+    --color-dark-purple: #9370DB;
+    --color-dark-pink: #FF69B4;
+    --color-dark-blue: #4682B4;
+    --color-white: #FFFFFF;
+    --color-text: #333333;
+    --color-light-bg: #F8F6FF;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-text);
+    line-height: 1.6;
+    background-color: var(--color-light-bg);
+}
+
+/* ===========================
+   LANDING PAGE
+   =========================== */
+
+.landing-page {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.animated-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-pink) 50%, var(--color-blue) 100%);
+    animation: gradientShift 8s ease infinite;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-pink) 50%, var(--color-blue) 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-purple) 50%, var(--color-pink) 100%);
+    }
+}
+
+.landing-content {
+    text-align: center;
+    z-index: 1;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.landing-title {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.landing-subtitle {
+    font-size: 1.5rem;
+    color: var(--color-white);
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   NAVIGATION
+   =========================== */
+
+.navbar {
+    background: linear-gradient(90deg, var(--color-purple) 0%, var(--color-pink) 100%);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-white);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.back-link {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    opacity: 0.8;
+}
+
+/* ===========================
+   CONTAINER & LAYOUT
+   =========================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, var(--color-dark-purple), var(--color-dark-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===========================
+   TOPICS GRID
+   =========================== */
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.topic-card {
+    background: var(--color-white);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+}
+
+.topic-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.motion-card {
+    border-color: var(--color-purple);
+    background: linear-gradient(135deg, rgba(216, 191, 216, 0.1), rgba(216, 191, 216, 0.05));
+}
+
+.motion-card:hover {
+    background: linear-gradient(135deg, rgba(216, 191, 216, 0.2), rgba(216, 191, 216, 0.1));
+}
+
+.energy-card {
+    border-color: var(--color-pink);
+    background: linear-gradient(135deg, rgba(255, 182, 217, 0.1), rgba(255, 182, 217, 0.05));
+}
+
+.energy-card:hover {
+    background: linear-gradient(135deg, rgba(255, 182, 217, 0.2), rgba(255, 182, 217, 0.1));
+}
+
+.light-card {
+    border-color: var(--color-blue);
+    background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(173, 216, 230, 0.05));
+}
+
+.light-card:hover {
+    background: linear-gradient(135deg, rgba(173, 216, 230, 0.2), rgba(173, 216, 230, 0.1));
+}
+
+.topic-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.topic-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.topic-card p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* ===========================
+   CONTENT SECTIONS
+   =========================== */
+
+.content-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.explanation-box {
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    line-height: 1.8;
+}
+
+.explanation-box h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--color-dark-purple);
+}
+
+.explanation-box p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.law-card {
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-pink) 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    color: var(--color-white);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.law-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.law-card p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.tip-text {
+    background: linear-gradient(135deg, rgba(173, 216, 230, 0.2), rgba(255, 182, 217, 0.2));
+    border-left: 4px solid var(--color-dark-blue);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    font-weight: 500;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-dark-purple), var(--color-dark-pink));
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(147, 112, 219, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--color-blue), var(--color-pink));
+    color: var(--color-white);
+}
+
+.btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(70, 130, 180, 0.4);
+}
+
+.btn-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+}
+
+/* ===========================
+   EXPERIMENT SECTION
+   =========================== */
+
+.experiment-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.experiment-viewer {
+    background: var(--color-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.instructions-box {
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.instructions-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-dark-purple);
+}
+
+.instructions-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.instructions-box li {
+    padding: 0.75rem 0;
+    padding-left: 2rem;
+    position: relative;
+    font-size: 1.05rem;
+}
+
+.instructions-box li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-dark-pink);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* ===========================
+   CONCLUSION PAGE
+   =========================== */
+
+.conclusion-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+}
+
+.conclusion-content {
+    background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-pink) 50%, var(--color-blue) 100%);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    color: var(--color-white);
+    max-width: 700px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.conclusion-content .page-title {
+    -webkit-text-fill-color: var(--color-white);
+    background: none;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.conclusion-text {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.summary-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    backdrop-filter: blur(10px);
+}
+
+.summary-box h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--color-white);
+}
+
+.summary-box ul {
+    list-style: none;
+    text-align: left;
+}
+
+.summary-box li {
+    padding: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.next-steps {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.next-steps h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--color-white);
+}
+
+.next-steps p {
+    font-size: 1rem;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+@media (max-width: 768px) {
+    .landing-title {
+        font-size: 2.5rem;
+    }
+
+    .landing-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .container {
+        padding: 1.5rem 1rem;
+    }
+
+    .explanation-box {
+        padding: 1.5rem;
+    }
+
+    .law-card {
+        padding: 1rem;
+    }
+
+    .conclusion-content {
+        padding: 1.5rem;
+    }
+
+    .btn-large {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-title {
+        font-size: 1.8rem;
+    }
+
+    .landing-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .topic-icon {
+        font-size: 2rem;
+    }
+
+    .topic-card h2 {
+        font-size: 1.3rem;
+    }
+
+    .law-card h3 {
+        font-size: 1.1rem;
+    }
+
+    .instructions-box li {
+        padding-left: 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+

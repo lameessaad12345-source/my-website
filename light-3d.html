@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Light Experiment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        .experiment-controls {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-purple);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--color-blue), var(--color-purple));
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-blue);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-blue);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-display {
+            min-width: 100px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--color-dark-blue);
+        }
+
+        .select-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .select-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-purple);
+        }
+
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--color-white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        select:hover {
+            border-color: var(--color-dark-blue);
+        }
+
+        #canvas3d {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(216, 191, 216, 0.1));
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--color-dark-blue), var(--color-dark-purple));
+            color: var(--color-white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            transform: scale(1.05);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(255, 182, 217, 0.1));
+            border-left: 4px solid var(--color-dark-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .info-box strong {
+            color: var(--color-dark-blue);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Physics in 3D</a>
+        <a href="light.html" class="back-link">← Back to Light</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Interactive 3D Light Experiment</h1>
+        
+        <div class="experiment-section">
+            <div class="experiment-controls">
+                <h2>Control Panel</h2>
+                
+                <div class="control-group">
+                    <label for="angleSlider">Incident Angle (degrees)</label>
+                    <div class="slider-container">
+                        <input type="range" id="angleSlider" min="0" max="85" value="30" step="5">
+                        <span class="value-display" id="angleValue">30°</span>
+                    </div>
+                </div>
+
+                <div class="select-group">
+                    <label for="modeSelect">Light Behavior</label>
+                    <select id="modeSelect">
+                        <option value="reflection">Reflection (Mirror)</option>
+                        <option value="refraction">Refraction (Water)</option>
+                        <option value="prism">Prism (Dispersion)</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-reset" onclick="resetExperiment()">Reset</button>
+                </div>
+
+                <div class="info-box" id="infoBox">
+                    <strong>Angle of Incidence:</strong> <span id="incidentAngle">30°</span><br>
+                    <strong>Angle of Reflection/Refraction:</strong> <span id="outgoingAngle">30°</span><br>
+                    <strong>Refractive Index:</strong> <span id="refractiveIndex">1.33 (Water)</span>
+                </div>
+            </div>
+
+            <canvas id="canvas3d"></canvas>
+
+            <div class="instructions-box">
+                <h2>How to Use This 3D Experiment</h2>
+                <ul>
+                    <li>Adjust the incident angle to change how the light beam hits the surface</li>
+                    <li>Select "Reflection" to see light bounce off a mirror (law of reflection)</li>
+                    <li>Select "Refraction" to see light bend when entering water (Snell's law)</li>
+                    <li>Select "Prism" to see light dispersion into colors</li>
+                    <li>For Reflection: Angle of incidence = Angle of reflection</li>
+                    <li>For Refraction: Light bends toward the normal when entering a denser medium</li>
+                    <li>The 3D visualization shows realistic light ray behavior</li>
+                    <li>Real-time calculations display all relevant angles and indices</li>
+                </ul>
+            </div>
+        </div>
+
+        <a href="light.html" class="btn btn-secondary">Back to Light Page</a>
+    </div>
+
+    <script>
+        // Three.js Scene Setup
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a1a2e);
+
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        camera.position.set(0, 4, 8);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.shadowMap.enabled = true;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        directionalLight.position.set(5, 10, 5);
+        directionalLight.castShadow = true;
+        scene.add(directionalLight);
+
+        // Surface group
+        let surfaceGroup = new THREE.Group();
+        scene.add(surfaceGroup);
+
+        // Light rays group
+        let raysGroup = new THREE.Group();
+        scene.add(raysGroup);
+
+        // Variables
+        let incidentAngle = 30;
+        let mode = 'reflection';
+
+        // Get controls
+        const angleSlider = document.getElementById('angleSlider');
+        const angleValue = document.getElementById('angleValue');
+        const modeSelect = document.getElementById('modeSelect');
+        const incidentAngleDisplay = document.getElementById('incidentAngle');
+        const outgoingAngleDisplay = document.getElementById('outgoingAngle');
+        const refractiveIndexDisplay = document.getElementById('refractiveIndex');
+
+        function toRad(deg) {
+            return deg * Math.PI / 180;
+        }
+
+        function toDeg(rad) {
+            return rad * 180 / Math.PI;
+        }
+
+        function updateSurface() {
+            surfaceGroup.clear();
+
+            if (mode === 'reflection') {
+                // Mirror
+                const mirrorGeometry = new THREE.BoxGeometry(8, 0.2, 0.5);
+                const mirrorMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0xC0C0C0,
+                    metalness: 0.95,
+                    roughness: 0.05
+                });
+                const mirror = new THREE.Mesh(mirrorGeometry, mirrorMaterial);
+                mirror.position.y = 0;
+                mirror.castShadow = true;
+                mirror.receiveShadow = true;
+                surfaceGroup.add(mirror);
+            } else if (mode === 'refraction') {
+                // Water
+                const waterGeometry = new THREE.BoxGeometry(8, 4, 0.5);
+                const waterMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x4A90E2,
+                    metalness: 0.2,
+                    roughness: 0.3,
+                    transparent: true,
+                    opacity: 0.5
+                });
+                const water = new THREE.Mesh(waterGeometry, waterMaterial);
+                water.position.y = -2;
+                water.castShadow = true;
+                water.receiveShadow = true;
+                surfaceGroup.add(water);
+            } else {
+                // Prism
+                const prismGeometry = new THREE.ConeGeometry(1, 2, 3);
+                const prismMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0xFFFFFF,
+                    metalness: 0.1,
+                    roughness: 0.2,
+                    transparent: true,
+                    opacity: 0.7
+                });
+                const prism = new THREE.Mesh(prismGeometry, prismMaterial);
+                prism.rotation.z = Math.PI / 6;
+                prism.position.y = 0;
+                prism.castShadow = true;
+                prism.receiveShadow = true;
+                surfaceGroup.add(prism);
+            }
+        }
+
+        function drawLightRays() {
+            raysGroup.clear();
+
+            const rayLength = 6;
+            const incidentRad = toRad(incidentAngle);
+
+            // Incident ray
+            const incidentStart = new THREE.Vector3(-rayLength * Math.sin(incidentRad), rayLength * Math.cos(incidentRad), 0);
+            const incidentEnd = new THREE.Vector3(0, 0, 0);
+
+            const incidentGeometry = new THREE.BufferGeometry().setFromPoints([incidentStart, incidentEnd]);
+            const incidentMaterial = new THREE.LineBasicMaterial({ color: 0xFFD700, linewidth: 4 });
+            const incidentLine = new THREE.Line(incidentGeometry, incidentMaterial);
+            raysGroup.add(incidentLine);
+
+            // Incident ray glow
+            const glowGeometry = new THREE.BufferGeometry().setFromPoints([incidentStart, incidentEnd]);
+            const glowMaterial = new THREE.LineBasicMaterial({ 
+                color: 0xFFFF00, 
+                linewidth: 8,
+                transparent: true,
+                opacity: 0.3
+            });
+            const glowLine = new THREE.Line(glowGeometry, glowMaterial);
+            raysGroup.add(glowLine);
+
+            if (mode === 'reflection') {
+                const reflectedRad = toRad(incidentAngle);
+                const reflectedEnd = new THREE.Vector3(rayLength * Math.sin(reflectedRad), rayLength * Math.cos(reflectedRad), 0);
+
+                const reflectedGeometry = new THREE.BufferGeometry().setFromPoints([incidentEnd, reflectedEnd]);
+                const reflectedMaterial = new THREE.LineBasicMaterial({ color: 0xFF6B6B, linewidth: 4 });
+                const reflectedLine = new THREE.Line(reflectedGeometry, reflectedMaterial);
+                raysGroup.add(reflectedLine);
+
+                outgoingAngleDisplay.textContent = incidentAngle + '°';
+                refractiveIndexDisplay.textContent = 'Mirror (n=1)';
+            } else if (mode === 'refraction') {
+                const n1 = 1; // air
+                const n2 = 1.33; // water
+                const refractedRad = Math.asin((n1 / n2) * Math.sin(incidentRad));
+                const refractedEnd = new THREE.Vector3(rayLength * Math.sin(refractedRad), -rayLength * Math.cos(refractedRad), 0);
+
+                const refractedGeometry = new THREE.BufferGeometry().setFromPoints([incidentEnd, refractedEnd]);
+                const refractedMaterial = new THREE.LineBasicMaterial({ color: 0x4CAF50, linewidth: 4 });
+                const refractedLine = new THREE.Line(refractedGeometry, refractedMaterial);
+                raysGroup.add(refractedLine);
+
+                outgoingAngleDisplay.textContent = toDeg(refractedRad).toFixed(1) + '°';
+                refractiveIndexDisplay.textContent = 'Water (n=1.33)';
+            } else {
+                // Prism dispersion
+                const colors = [0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x9400D3];
+                const n1 = 1;
+                const n2 = 1.5;
+
+                for (let i = 0; i < colors.length; i++) {
+                    const wavelengthFactor = 1 + (i - 3) * 0.02;
+                    const n2_adjusted = n2 * wavelengthFactor;
+                    const refractedRad = Math.asin((n1 / n2_adjusted) * Math.sin(incidentRad));
+                    const refractedEnd = new THREE.Vector3(
+                        rayLength * Math.sin(refractedRad) + (i - 3) * 0.3, 
+                        -rayLength * Math.cos(refractedRad), 
+                        0
+                    );
+
+                    const refractedGeometry = new THREE.BufferGeometry().setFromPoints([incidentEnd, refractedEnd]);
+                    const refractedMaterial = new THREE.LineBasicMaterial({ color: colors[i], linewidth: 3 });
+                    const refractedLine = new THREE.Line(refractedGeometry, refractedMaterial);
+                    raysGroup.add(refractedLine);
+                }
+
+                outgoingAngleDisplay.textContent = 'Multiple angles';
+                refractiveIndexDisplay.textContent = 'Prism (n=1.5, dispersed)';
+            }
+
+            // Normal line
+            const normalGeometry = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(0, -3, 0),
+                new THREE.Vector3(0, 3, 0)
+            ]);
+            const normalMaterial = new THREE.LineBasicMaterial({ 
+                color: 0x999999, 
+                linewidth: 1,
+                transparent: true,
+                opacity: 0.5,
+                lineDash: [5, 5]
+            });
+            const normalLine = new THREE.Line(normalGeometry, normalMaterial);
+            raysGroup.add(normalLine);
+
+            incidentAngleDisplay.textContent = incidentAngle + '°';
+        }
+
+        function updateValues() {
+            incidentAngle = parseFloat(angleSlider.value);
+            mode = modeSelect.value;
+            
+            angleValue.textContent = incidentAngle + '°';
+            updateSurface();
+        }
+
+        angleSlider.addEventListener('input', updateValues);
+        modeSelect.addEventListener('change', updateValues);
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            drawLightRays();
+            renderer.render(scene, camera);
+        }
+
+        function resetExperiment() {
+            angleSlider.value = 30;
+            modeSelect.value = 'reflection';
+            updateValues();
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        updateValues();
+        animate();
+    </script>
+
+    <script src="js/animations.js"></script>
+</body>
+</html>
+

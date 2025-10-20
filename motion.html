@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion - Newton's Laws</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .detailed-section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .detailed-section h3 {
+            color: var(--color-dark-purple);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, rgba(147, 112, 219, 0.1), rgba(255, 182, 217, 0.1));
+            border-left: 4px solid var(--color-dark-purple);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, rgba(173, 216, 230, 0.1), rgba(255, 182, 217, 0.1));
+            border-left: 4px solid var(--color-dark-blue);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .example-box strong {
+            color: var(--color-dark-blue);
+        }
+
+        ul {
+            margin-left: 1.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Physics in 3D</a>
+        <a href="topics.html" class="back-link">← Back to Topics</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Motion – Newton's Laws</h1>
+        
+        <div class="content-section">
+            <div class="explanation-box">
+                <h2>Understanding Motion and Newton's Laws</h2>
+                <p>Motion is one of the most fundamental concepts in physics. Newton's Laws of Motion explain how and why objects move, and they form the foundation of classical mechanics. These three laws describe the relationship between forces and motion.</p>
+            </div>
+
+            <div class="detailed-section">
+                <h3>🔄 First Law of Motion (Law of Inertia)</h3>
+                <p><strong>"An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an external force."</strong></p>
+                
+                <p>This law tells us that objects naturally resist changes in their motion. This resistance is called <strong>inertia</strong>.</p>
+                
+                <div class="formula-box">
+                    Inertia ∝ Mass (m)
+                </div>
+
+                <p><strong>Key Points:</strong></p>
+                <ul>
+                    <li>Objects don't need a force to keep moving - they move naturally</li>
+                    <li>A force is needed to START motion or STOP motion</li>
+                    <li>Heavier objects have more inertia (harder to move)</li>
+                    <li>This is why you feel pushed forward when a car suddenly stops</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Example:</strong> A book sitting on a table will stay there forever unless you push it. A ball rolling on ice will keep rolling for a long time because there's very little friction (external force).
+                </div>
+            </div>
+
+            <div class="detailed-section">
+                <h3>⚡ Second Law of Motion (Law of Acceleration)</h3>
+                <p><strong>"The acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass."</strong></p>
+                
+                <div class="formula-box">
+                    F = m × a
+                </div>
+
+                <p><strong>Where:</strong></p>
+                <ul>
+                    <li><strong>F</strong> = Force (measured in Newtons, N)</li>
+                    <li><strong>m</strong> = Mass (measured in kilograms, kg)</li>
+                    <li><strong>a</strong> = Acceleration (measured in m/s²)</li>
+                </ul>
+
+                <p><strong>Key Points:</strong></p>
+                <ul>
+                    <li>Greater force produces greater acceleration</li>
+                    <li>Greater mass requires more force for the same acceleration</li>
+                    <li>If you double the force, you double the acceleration</li>
+                    <li>If you double the mass, you halve the acceleration</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Example:</strong> Pushing a shopping cart (light mass) is easier than pushing a car (heavy mass). A 10 N force on a 2 kg object produces 5 m/s² acceleration, but the same force on a 5 kg object produces only 2 m/s² acceleration.
+                </div>
+            </div>
+
+            <div class="detailed-section">
+                <h3>🔁 Third Law of Motion (Action-Reaction)</h3>
+                <p><strong>"For every action, there is an equal and opposite reaction."</strong></p>
+                
+                <p>Forces always come in pairs. If object A exerts a force on object B, then object B exerts an equal and opposite force on object A.</p>
+
+                <div class="formula-box">
+                    F₁ = -F₂ (equal magnitude, opposite direction)
+                </div>
+
+                <p><strong>Key Points:</strong></p>
+                <ul>
+                    <li>Forces always occur in pairs</li>
+                    <li>The forces are equal in magnitude but opposite in direction</li>
+                    <li>They act on different objects</li>
+                    <li>Both forces exist at the same time</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>When you jump, you push down on Earth, and Earth pushes up on you</li>
+                        <li>A rocket pushes exhaust down, and the exhaust pushes the rocket up</li>
+                        <li>When you walk, you push backward on the ground, and the ground pushes you forward</li>
+                        <li>Two billiard balls colliding: each ball exerts equal and opposite forces</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <h2>Real-World Applications</h2>
+                <p>Newton's Laws are everywhere in everyday life:</p>
+                <ul>
+                    <li><strong>Car Safety:</strong> Seatbelts prevent you from sliding forward (First Law)</li>
+                    <li><strong>Sports:</strong> Kicking a soccer ball harder makes it go faster (Second Law)</li>
+                    <li><strong>Swimming:</strong> You push water backward to move forward (Third Law)</li>
+                    <li><strong>Rockets:</strong> Expel gases to propel themselves into space (Third Law)</li>
+                </ul>
+            </div>
+
+            <p class="tip-text">💡 <strong>Tip:</strong> Try the interactive 3D experiment to see these laws in action! Adjust the force and mass to understand how they affect acceleration.</p>
+
+            <a href="motion-3d.html" class="btn btn-primary btn-large">Try 3D Experiment</a>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+</body>
+</html>
+

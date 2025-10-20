@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Motion Experiment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        .experiment-controls {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-purple);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--color-purple), var(--color-pink));
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-purple);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-dark-purple);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .value-display {
+            min-width: 80px;
+            text-align: right;
+            font-weight: 600;
+            color: var(--color-dark-pink);
+        }
+
+        #canvas3d {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(216, 191, 216, 0.1), rgba(173, 216, 230, 0.1));
+            border-radius: 12px;
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--color-dark-blue), var(--color-dark-purple));
+            color: var(--color-white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            transform: scale(1.05);
+        }
+
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--color-purple), var(--color-pink));
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Physics in 3D</a>
+        <a href="motion.html" class="back-link">← Back to Motion</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Interactive 3D Motion Experiment</h1>
+        
+        <div class="experiment-section">
+            <div class="experiment-controls">
+                <h2>Control Panel</h2>
+                
+                <div class="control-group">
+                    <label for="forceSlider">Applied Force (N)</label>
+                    <div class="slider-container">
+                        <input type="range" id="forceSlider" min="0" max="100" value="20" step="5">
+                        <span class="value-display" id="forceValue">20 N</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="massSlider">Object Mass (kg)</label>
+                    <div class="slider-container">
+                        <input type="range" id="massSlider" min="1" max="20" value="5" step="1">
+                        <span class="value-display" id="massValue">5 kg</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="frictionSlider">Friction Coefficient</label>
+                    <div class="slider-container">
+                        <input type="range" id="frictionSlider" min="0" max="1" value="0.3" step="0.1">
+                        <span class="value-display" id="frictionValue">0.3</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-reset" onclick="startExperiment()">Start Experiment</button>
+                    <button class="btn-reset" onclick="resetExperiment()">Reset</button>
+                </div>
+
+                <div class="stats-display">
+                    <div class="stat-card">
+                        <div class="stat-label">Acceleration</div>
+                        <div class="stat-value" id="accelStat">0 m/s²</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Velocity</div>
+                        <div class="stat-value" id="velocityStat">0 m/s</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Distance</div>
+                        <div class="stat-value" id="distanceStat">0 m</div>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="canvas3d"></canvas>
+
+            <div class="instructions-box">
+                <h2>How to Use This 3D Experiment</h2>
+                <ul>
+                    <li>Adjust the Force slider to apply different amounts of force to the sphere</li>
+                    <li>Change the Mass to see how heavier objects accelerate differently</li>
+                    <li>Adjust Friction to simulate different surface conditions</li>
+                    <li>Click "Start Experiment" to watch the sphere accelerate and move</li>
+                    <li>Observe Newton's Second Law in action: F = m × a</li>
+                    <li>The 3D visualization shows realistic physics with friction effects</li>
+                    <li>Real-time statistics display acceleration, velocity, and distance</li>
+                </ul>
+            </div>
+        </div>
+
+        <a href="motion.html" class="btn btn-secondary">Back to Motion Page</a>
+    </div>
+
+    <script>
+        // Three.js Scene Setup
+        const canvas = document.getElementById('canvas3d');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf8f6ff);
+        scene.fog = new THREE.Fog(0xf8f6ff, 50, 100);
+
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        camera.position.set(0, 3, 12);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFShadowShadowMap;
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(10, 15, 10);
+        directionalLight.castShadow = true;
+        directionalLight.shadow.mapSize.width = 2048;
+        directionalLight.shadow.mapSize.height = 2048;
+        directionalLight.shadow.camera.far = 50;
+        scene.add(directionalLight);
+
+        // Ground
+        const groundGeometry = new THREE.PlaneGeometry(30, 5);
+        const groundMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x8B7355,
+            roughness: 0.8,
+            metalness: 0.1
+        });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -1;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Grid helper
+        const gridHelper = new THREE.GridHelper(30, 30, 0xcccccc, 0xeeeeee);
+        gridHelper.position.y = -0.99;
+        scene.add(gridHelper);
+
+        // Sphere (Object)
+        let sphereGeometry = new THREE.SphereGeometry(0.6, 32, 32);
+        let sphereMaterial = new THREE.MeshStandardMaterial({ 
+            color: 0x9370DB,
+            metalness: 0.4,
+            roughness: 0.3
+        });
+        let sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+        sphere.position.set(-10, 0.6, 0);
+        sphere.castShadow = true;
+        sphere.receiveShadow = true;
+        scene.add(sphere);
+
+        // Force Arrow (visualization)
+        let arrowGroup = new THREE.Group();
+        scene.add(arrowGroup);
+
+        // Physics variables
+        let force = 20;
+        let mass = 5;
+        let friction = 0.3;
+        let acceleration = (force - friction * mass * 9.8) / mass;
+        let velocity = 0;
+        let distance = 0;
+        let isMoving = false;
+
+        // Get controls
+        const forceSlider = document.getElementById('forceSlider');
+        const massSlider = document.getElementById('massSlider');
+        const frictionSlider = document.getElementById('frictionSlider');
+        const forceValue = document.getElementById('forceValue');
+        const massValue = document.getElementById('massValue');
+        const frictionValue = document.getElementById('frictionValue');
+
+        function updateValues() {
+            force = parseFloat(forceSlider.value);
+            mass = parseFloat(massSlider.value);
+            friction = parseFloat(frictionSlider.value);
+            
+            forceValue.textContent = force + ' N';
+            massValue.textContent = mass + ' kg';
+            frictionValue.textContent = friction.toFixed(1);
+
+            // Update sphere size based on mass
+            scene.remove(sphere);
+            sphereGeometry = new THREE.SphereGeometry(Math.sqrt(mass) * 0.25, 32, 32);
+            sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+            sphere.position.set(-10, Math.sqrt(mass) * 0.25, 0);
+            sphere.castShadow = true;
+            sphere.receiveShadow = true;
+            scene.add(sphere);
+        }
+
+        forceSlider.addEventListener('input', updateValues);
+        massSlider.addEventListener('input', updateValues);
+        frictionSlider.addEventListener('input', updateValues);
+
+        function updateForceArrow() {
+            arrowGroup.clear();
+
+            const arrowLength = force * 0.15;
+            const arrowGeometry = new THREE.ConeGeometry(0.25, 0.6, 8);
+            const arrowMaterial = new THREE.MeshStandardMaterial({ color: 0xFF6B6B });
+
+            // Arrow shaft
+            const shaftGeometry = new THREE.CylinderGeometry(0.12, 0.12, arrowLength, 8);
+            const shaft = new THREE.Mesh(shaftGeometry, arrowMaterial);
+            shaft.position.x = -arrowLength / 2;
+            shaft.position.y = 2;
+            arrowGroup.add(shaft);
+
+            // Arrow head
+            const head = new THREE.Mesh(arrowGeometry, arrowMaterial);
+            head.position.x = arrowLength - 0.3;
+            head.position.y = 2;
+            head.rotation.z = Math.PI / 2;
+            arrowGroup.add(head);
+
+            // Friction arrow (opposite direction)
+            if (isMoving && velocity > 0) {
+                const frictionForce = friction * mass * 9.8;
+                const frictionArrowLength = frictionForce * 0.15;
+                const frictionArrowGeometry = new THREE.ConeGeometry(0.2, 0.5, 8);
+                const frictionMaterial = new THREE.MeshStandardMaterial({ color: 0x4CAF50 });
+
+                const frictionShaft = new THREE.Mesh(shaftGeometry, frictionMaterial);
+                frictionShaft.geometry = new THREE.CylinderGeometry(0.1, 0.1, frictionArrowLength, 8);
+                frictionShaft.position.x = frictionArrowLength / 2;
+                frictionShaft.position.y = 1.5;
+                arrowGroup.add(frictionShaft);
+
+                const frictionHead = new THREE.Mesh(frictionArrowGeometry, frictionMaterial);
+                frictionHead.position.x = -frictionArrowLength + 0.25;
+                frictionHead.position.y = 1.5;
+                frictionHead.rotation.z = -Math.PI / 2;
+                arrowGroup.add(frictionHead);
+            }
+        }
+
+        function startExperiment() {
+            if (!isMoving) {
+                isMoving = true;
+                velocity = 0;
+                distance = 0;
+                sphere.position.x = -10;
+            }
+        }
+
+        function resetExperiment() {
+            isMoving = false;
+            velocity = 0;
+            distance = 0;
+            sphere.position.x = -10;
+            updateValues();
+            updateForceArrow();
+            updateStats();
+        }
+
+        function updateStats() {
+            acceleration = velocity > 0 ? (force - friction * mass * 9.8) / mass : 0;
+            document.getElementById('accelStat').textContent = acceleration.toFixed(2) + ' m/s²';
+            document.getElementById('velocityStat').textContent = velocity.toFixed(2) + ' m/s';
+            document.getElementById('distanceStat').textContent = distance.toFixed(2) + ' m';
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (isMoving) {
+                acceleration = (force - friction * mass * 9.8) / mass;
+                
+                if (acceleration > 0) {
+                    velocity += acceleration * 0.016;
+                    sphere.position.x += velocity * 0.016;
+                    distance += velocity * 0.016;
+
+                    if (sphere.position.x > 10) {
+                        isMoving = false;
+                        sphere.position.x = 10;
+                    }
+
+                    sphere.rotation.z += velocity * 0.01;
+                } else {
+                    isMoving = false;
+                }
+            }
+
+            updateForceArrow();
+            updateStats();
+            renderer.render(scene, camera);
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+
+        updateValues();
+        animate();
+    </script>
+
+    <script src="js/animations.js"></script>
+</body>
+</html>
+
